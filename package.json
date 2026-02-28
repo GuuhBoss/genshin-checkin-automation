@@ -1,0 +1,29 @@
+{
+  "name": "genshincheckin",
+  "version": "1.0.0",
+  "description": "Automated daily HoYoLAB check-in with Playwright",
+  "main": "src/checkin.ts",
+  "scripts": {
+    "checkin": "tsx src/checkin.ts",
+    "checkin:debug": "tsx src/checkin.ts --headed",
+    "typecheck": "tsc --noEmit",
+    "install:browsers": "playwright install chromium"
+  },
+  "keywords": [
+    "hoyolab",
+    "genshin",
+    "automation",
+    "playwright"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "playwright": "^1.58.2"
+  },
+  "devDependencies": {
+    "@types/node": "^25.3.2",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3"
+  },
+  "packageManager": "pnpm@10.30.0+sha512.2b5753de015d480eeb88f5b5b61e0051f05b4301808a82ec8b840c9d2adf7748eb352c83f5c1593ca703ff1017295bc3fdd3119abb9686efc96b9fcb18200937"
+}

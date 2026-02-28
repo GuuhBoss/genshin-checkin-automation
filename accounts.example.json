@@ -1,0 +1,17 @@
+{
+  "options": {
+    "headless": true,
+    "slowMo": 0,
+    "defaultTimeoutMs": 30000
+  },
+  "accounts": [
+    {
+      "username": "your_first_email_or_username",
+      "password": "your_first_password"
+    },
+    {
+      "username": "your_second_email_or_username",
+      "password": "your_second_password"
+    }
+  ]
+}
