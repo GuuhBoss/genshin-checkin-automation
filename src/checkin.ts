@@ -13,7 +13,7 @@ const SELECTORS = {
   usernameInput: '.hyv-dialog-container input[name="username"]',
   passwordInput: '.hyv-dialog-container input[name="password"]',
   submitLogin: '.hyv-dialog-container button[type="submit"]',
-  interestDismiss: ".mhy-interest-selector__header .normal__quaternary button",
+  interestDismiss: ".mhy-interest-selector__header .normal__quaternary",
   guideClose:
     '[class^="components-home-assets-__sign-guide_---guide-close"], [class*=" components-home-assets-__sign-guide_---guide-close"]',
   redPoint:
