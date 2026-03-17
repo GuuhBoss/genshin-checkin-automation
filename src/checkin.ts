@@ -181,15 +181,15 @@ async function loginFromPopupIfNeeded(
 
   if (!hasMainInputs && !hasFrameInputs) {
     const avatar = page.locator(SELECTORS.avatar).first();
-    const avatarVisible = await avatar.isVisible({ timeout: 5000 }).catch(() => false);
+    const avatarVisible = await avatar.isVisible({ timeout: 15000 }).catch(() => false);
     if (avatarVisible) {
       await avatar.click();
       hasMainInputs = await usernameInput
-        .isVisible({ timeout: 5000 })
+        .isVisible({ timeout: 15000 })
         .catch(() => false);
       if (!hasMainInputs) {
         hasFrameInputs = await frameUsernameInput
-          .isVisible({ timeout: 5000 })
+          .isVisible({ timeout: 15000 })
           .catch(() => false);
       }
     }
@@ -235,7 +235,7 @@ async function dismissInterestSelectorIfPresent(
     return false;
   }
 
-  await dismissButton.click({ timeout: 5000 });
+  await dismissButton.click({ timeout: 15000 });
   await page.waitForTimeout(250);
   console.log("Interest selector popup dismissed.");
   return true;
