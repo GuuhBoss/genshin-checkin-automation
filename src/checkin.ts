@@ -129,29 +129,13 @@ async function openCheckInPage(page: Page, context: BrowserContext): Promise<Pag
 
   const tool = page.locator(SELECTORS.checkInTool).first();
   await tool.waitFor({ state: "visible", timeout: 30000 });
-
-  for (let attempt = 1; attempt <= 3; attempt += 1) {
-    await dismissInterestSelectorIfPresent(page, attempt === 1 ? 10000 : 1500);
-
-    const popupPromise = context.waitForEvent("page", { timeout: 10000 }).catch(() => null);
-    try {
-      await tool.click({ timeout: 10000 });
-      const popup = await popupPromise;
-      const targetPage = popup ?? page;
-      await targetPage.waitForLoadState("domcontentloaded").catch(() => {});
-      await targetPage.waitForLoadState("networkidle").catch(() => {});
-      return targetPage;
-    } catch (error) {
-      await popupPromise;
-      if (attempt === 3) {
-        throw error;
-      }
-      await page.keyboard.press("Escape").catch(() => {});
-      await page.waitForTimeout(500);
-    }
-  }
-
-  throw new Error("Could not open check-in page.");
+  await tool.click({ timeout: 10000 });
+  const popupPromise = context.waitForEvent("page", { timeout: 10000 }).catch(() => null);
+  const popup = await popupPromise;
+  const targetPage = popup ?? page;
+  await targetPage.waitForLoadState("domcontentloaded").catch(() => {});
+  await targetPage.waitForLoadState("networkidle").catch(() => {});
+  return targetPage;
 }
 
 async function loginFromPopupIfNeeded(
